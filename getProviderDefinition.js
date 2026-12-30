@@ -64,6 +64,31 @@ module.exports = function (provider) {
         // ElevenLabs speech provider
         "elevenlabs": function () {
              return require("./definitions/elevenlabs.json");
+        },
+        //-------------------------------------------------------------------------------------------
+        // Jev (TypeSafe) decision provider
+        "jev": function () {
+             return require("./definitions/jev.json");
+        },
+        //-------------------------------------------------------------------------------------------
+        // Laya (Convai) decision provider - Laya Studio
+        "laya": function () {
+             return require("./definitions/laya.json");
+        },
+        //-------------------------------------------------------------------------------------------
+        // Laya AI decision provider (laya-ai.pro)
+        "laya-ai": function () {
+             return require("./definitions/laya-ai.json");
+        },
+        //-------------------------------------------------------------------------------------------
+        // Self-hosted Laya decision provider
+        "laya-self": function () {
+             return require("./definitions/laya-self.json");
+        },
+        //-------------------------------------------------------------------------------------------
+        // AI Gateway decision provider (Vercel/Neon)
+        "gateway": function () {
+             return require("./definitions/gateway.json");
         }
     };
     if( provider == "" )

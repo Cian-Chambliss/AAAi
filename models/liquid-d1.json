@@ -1,0 +1,7 @@
+{
+    "name": "liquid/d1",
+    "description": "Liquid d1 via Vercel AI Gateway",
+    "features": ["decision", "boolean", "choice", "score"],
+    "maxTokens": 8192,
+    "provider": "gateway"
+}

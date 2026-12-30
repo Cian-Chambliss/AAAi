@@ -13,6 +13,9 @@ module.exports = function () {
     const streamTextPrompt = require("./streamTextPrompt");
     const makeImageResultSaver = require('./saveImageResults');
     const makeSpeechResultSaver = require('./saveSpeechResults');
+    const jev = require('./jev');
+    const decisionPrompt = require('./decisionPrompt');
+    const decision = require('./decision');
         const listProviders = function () {
             // Currently support providers
             return [
@@ -28,7 +31,12 @@ module.exports = function () {
                 "xai",
                 "mistral",
                 "runware",
-                "elevenlabs"
+                "elevenlabs",
+                "jev",
+                "laya",
+                "laya-ai",
+                "laya-self",
+                "gateway"
             ];
         };
     const ai = {
@@ -45,7 +53,10 @@ module.exports = function () {
         makeImageResultSaver: makeImageResultSaver,
         makeSpeechResultSaver: makeSpeechResultSaver,
         tool: tool,
-        z: z
+        z: z,
+        jev: jev,
+        decisionPrompt: decisionPrompt,
+        decision: decision
     };
     return ai;
 };

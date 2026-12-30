@@ -1,0 +1,29 @@
+{
+    "properties": [
+        {
+            "name": "apikey",
+            "label": "API Key",
+            "description": "Laya Studio API key (get from https://laya.studio). Falls back to LAYA_STUDIO_API_KEY env var."
+        },
+        {
+            "name": "baseurl",
+            "description": "Custom base URL (default: https://api.laya.studio/v1)",
+            "optional": true
+        },
+        {
+            "name": "headers",
+            "description": "Additional headers to pass to requests",
+            "optional": true
+        }
+    ],
+    "models": [
+        "laya-english",
+        "laya-multilingual",
+        "laya/typed-decisions"
+    ],
+    "modeldescriptions": [
+        { "name": "laya-english", "description": "Laya English checkpoint - concise English text, 512 tokens/question", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "laya-multilingual", "description": "Laya Multilingual checkpoint - short multilingual text, 1024 tokens/question", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "laya/typed-decisions", "description": "Laya Typed Decisions checkpoint - structured decisions", "features": ["decision", "boolean", "choice", "score"] }
+    ]
+}

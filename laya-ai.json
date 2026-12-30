@@ -1,0 +1,37 @@
+{
+    "properties": [
+        {
+            "name": "apikey",
+            "label": "API Key",
+            "description": "Laya AI API key (get from https://laya-ai.pro). Falls back to LAYA_AI_API_KEY env var."
+        },
+        {
+            "name": "baseurl",
+            "description": "Custom base URL (default: https://laya-ai.pro/api/v1)",
+            "optional": true
+        },
+        {
+            "name": "headers",
+            "description": "Additional headers to pass to requests",
+            "optional": true
+        }
+    ],
+    "models": [
+        "laya-english",
+        "laya-multilingual",
+        "jev-latest",
+        "jev-preview",
+        "jev-1.16.0",
+        "jev-1.13.0",
+        "mercury-decide"
+    ],
+    "modeldescriptions": [
+        { "name": "laya-english", "description": "Laya English checkpoint - concise English text, 512 tokens/question", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "laya-multilingual", "description": "Laya Multilingual checkpoint - short multilingual text, 1024 tokens/question", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "jev-latest", "description": "Jev latest via Laya AI gateway", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "jev-preview", "description": "Jev preview via Laya AI gateway", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "jev-1.16.0", "description": "Jev 1.16 LTS via Laya AI gateway", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "jev-1.13.0", "description": "Jev 1.13 via Laya AI gateway", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "mercury-decide", "description": "Mercury Decide via Laya AI gateway", "features": ["decision", "boolean", "choice", "score"] }
+    ]
+}

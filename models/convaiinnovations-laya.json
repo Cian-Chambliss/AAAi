@@ -1,0 +1,7 @@
+{
+    "name": "convaiinnovations/laya",
+    "description": "Laya via Vercel AI Gateway (Boundless)",
+    "features": ["decision", "boolean", "choice", "score"],
+    "maxTokens": 1024,
+    "provider": "gateway"
+}

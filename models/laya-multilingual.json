@@ -1,0 +1,7 @@
+{
+    "name": "laya-multilingual",
+    "description": "Laya Multilingual checkpoint - short multilingual text",
+    "features": ["decision", "boolean", "choice", "score"],
+    "maxTokens": 1024,
+    "provider": "laya"
+}

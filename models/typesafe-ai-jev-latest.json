@@ -1,0 +1,7 @@
+{
+    "name": "typesafe-ai/jev-latest",
+    "description": "Jev latest via Vercel AI Gateway",
+    "features": ["decision", "boolean", "choice", "score"],
+    "maxTokens": 64000,
+    "provider": "gateway"
+}

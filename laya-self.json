@@ -1,0 +1,30 @@
+{
+    "properties": [
+        {
+            "name": "apikey",
+            "label": "API Key",
+            "description": "Optional API key for self-hosted Laya server. Falls back to LAYA_API_KEY env var.",
+            "optional": true
+        },
+        {
+            "name": "baseurl",
+            "description": "Base URL for self-hosted Laya server (default: http://127.0.0.1:8000/v1)",
+            "optional": true
+        },
+        {
+            "name": "headers",
+            "description": "Additional headers to pass to requests",
+            "optional": true
+        }
+    ],
+    "models": [
+        "english",
+        "multilingual",
+        "typed-decisions"
+    ],
+    "modeldescriptions": [
+        { "name": "english", "description": "Self-hosted Laya English checkpoint", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "multilingual", "description": "Self-hosted Laya Multilingual checkpoint", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "typed-decisions", "description": "Self-hosted Laya Typed Decisions checkpoint", "features": ["decision", "boolean", "choice", "score"] }
+    ]
+}

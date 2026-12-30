@@ -100,7 +100,7 @@ module.exports = function (config, prompt, callback , extra ) {
                     baseURL: url
                 });
                 import('ai').then((aiModule) => {
-                    const generateSpeech = aiModule.experimental_generateSpeech ;
+                    const generateSpeech = aiModule.generateSpeech || aiModule.experimental_generateSpeech;
                     args.model = ollama.speech(config.model);
                     if( modelCheck(args,config,callback) ) {
                         generateSpeech(args).then((result) => {
@@ -134,14 +134,37 @@ module.exports = function (config, prompt, callback , extra ) {
                 try {
                     const eleven = createElevenLabs(settings);
                     import('ai').then((aiModule) => {
-                        const generateSpeech = aiModule.experimental_generateSpeech;
+                        const generateSpeech = aiModule.generateSpeech || aiModule.experimental_generateSpeech;
                         args.model = eleven.speech(config.model);
                         if( modelCheck(args,config,callback) ) {
                             generateSpeech(args).then((result) => {
+                                // Check for provider error in result (e.g., 401/403 from ElevenLabs)
+                                if (result && typeof result === 'object') {
+                                    if (result.error) {
+                                        callback(`Provider error: ${result.error.message || JSON.stringify(result.error)}`, null);
+                                        return;
+                                    }
+                                    if (result.statusCode && result.statusCode >= 400) {
+                                        callback(`Provider HTTP ${result.statusCode}: ${result.message || result.body || 'Unknown error'}`, null);
+                                        return;
+                                    }
+                                }
                                 callback(null, result);
                                 processResponse(result);
                             }).catch((error) => {
-                                callback(error.message, null);
+                                // Handle AI_APICallError and similar - message may be empty, check responseBody/statusCode
+                                let msg = error.message;
+                                if (!msg && error.responseBody) {
+                                    try {
+                                        const parsed = JSON.parse(error.responseBody);
+                                        msg = parsed.detail?.message || parsed.message || parsed.error || error.responseBody;
+                                    } catch { msg = error.responseBody; }
+                                }
+                                if (!msg && error.statusCode) {
+                                    msg = `HTTP ${error.statusCode}`;
+                                }
+                                if (!msg) msg = 'Unknown provider error';
+                                callback(msg, null);
                             });
                         }
                     }).catch((error) => {
@@ -181,7 +204,7 @@ module.exports = function (config, prompt, callback , extra ) {
                 try {
                     const openai = createOpenAI(settings);
                     import('ai').then((aiModule) => {
-                        const generateSpeech = aiModule.experimental_generateSpeech ;
+                        const generateSpeech = aiModule.generateSpeech || aiModule.experimental_generateSpeech;
                         args.model = openai.speech(config.model);
                         if( modelCheck(args,config,callback) ) {
                             generateSpeech(args).then((result) => {
@@ -229,7 +252,7 @@ module.exports = function (config, prompt, callback , extra ) {
                 try {
                     const openai = createOpenAI(settings);
                     import('ai').then((aiModule) => {
-                        const generateSpeech = aiModule.experimental_generateSpeech ;
+                        const generateSpeech = aiModule.generateSpeech || aiModule.experimental_generateSpeech;
                         args.model = openai.speech(config.model);
                         if( modelCheck(args,config,callback) ) {
                             generateSpeech(args).then((result) => {
@@ -265,7 +288,7 @@ module.exports = function (config, prompt, callback , extra ) {
                 try {
                     const google = createGoogleGenerativeAI(settings);
                     import('ai').then((aiModule) => {
-                        const generateSpeech = aiModule.experimental_generateSpeech ;
+                        const generateSpeech = aiModule.generateSpeech || aiModule.experimental_generateSpeech;
                         args.model = google.speech(config.model);
                         if( modelCheck(args,config,callback) ) {
                             generateSpeech(args).then((result) => {
@@ -308,7 +331,7 @@ module.exports = function (config, prompt, callback , extra ) {
                 try {
                     const vertex = createVertex(settings);
                     import('ai').then((aiModule) => {
-                        const generateSpeech = aiModule.experimental_generateSpeech ;
+                        const generateSpeech = aiModule.generateSpeech || aiModule.experimental_generateSpeech;
                         args.model = vertex.speech(config.model);
                         if( modelCheck(args,config,callback) ) {
                             generateSpeech(args).then((result) => {
@@ -346,7 +369,7 @@ module.exports = function (config, prompt, callback , extra ) {
                 try {
                     const anthropic = createAnthropic(settings);
                     import('ai').then((aiModule) => {
-                        const generateSpeech = aiModule.experimental_generateSpeech ;
+                        const generateSpeech = aiModule.generateSpeech || aiModule.experimental_generateSpeech;
                         args.model = anthropic.speech(config.model);
                         if( modelCheck(args,config,callback) ) {
                             generateSpeech(args).then((result) => {
@@ -384,7 +407,7 @@ module.exports = function (config, prompt, callback , extra ) {
                 try {
                     const groq = createGroq(settings);
                     import('ai').then((aiModule) => {
-                        const generateSpeech = aiModule.experimental_generateSpeech ;
+                        const generateSpeech = aiModule.generateSpeech || aiModule.experimental_generateSpeech;
                         args.model = groq.speech(config.model);
                         if( modelCheck(args,config,callback) ) {
                             generateSpeechs(args).then((result) => {
@@ -432,7 +455,7 @@ module.exports = function (config, prompt, callback , extra ) {
                 try {
                     const openai = createOpenAI(settings);
                     import('ai').then((aiModule) => {
-                        const generateSpeech = aiModule.experimental_generateSpeech ;
+                        const generateSpeech = aiModule.generateSpeech || aiModule.experimental_generateSpeech;
                         args.model = openai.speech(config.model);
                         if( modelCheck(args,config,callback) ) {
                             generateSpeech(args).then((result) => {
@@ -537,7 +560,7 @@ module.exports = function (config, prompt, callback , extra ) {
                 try {
                     const xai = createXai(settings);
                     import('ai').then((aiModule) => {
-                        const generateSpeech = aiModule.experimental_generateSpeech ;
+                        const generateSpeech = aiModule.generateSpeech || aiModule.experimental_generateSpeech;
                         args.model = xai.speech(config.model);
                         if( modelCheck(args,config,callback) ) {
                             generateSpeech(args).then((result) => {
@@ -575,7 +598,7 @@ module.exports = function (config, prompt, callback , extra ) {
                 try {
                     const mistral = createMistral.speech(settings);
                     import('ai').then((aiModule) => {
-                        const generateSpeech = aiModule.experimental_generateSpeech ;
+                        const generateSpeech = aiModule.generateSpeech || aiModule.experimental_generateSpeech;
                         args.model = mistral(config.model);
                         if( modelCheck(args,config,callback) ) {
                             generateSpeech(args).then((result) => {

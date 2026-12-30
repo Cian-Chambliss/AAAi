@@ -1,0 +1,7 @@
+{
+    "name": "jev-latest",
+    "description": "Latest stable Jev release (TypeSafe System One)",
+    "features": ["decision", "boolean", "choice", "score"],
+    "maxTokens": 64000,
+    "provider": "typesafe-ai"
+}
