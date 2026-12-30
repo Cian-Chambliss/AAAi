@@ -1,0 +1,33 @@
+{
+    "properties": [
+        {
+            "name": "apikey",
+            "label": "API Key",
+            "description": "TypeSafe API key for Jev (get from https://typesafe.ai). Falls back to TYPESAFE_AI_API_KEY env var."
+        },
+        {
+            "name": "baseurl",
+            "description": "Custom base URL for TypeSafe API (default: https://api.typesafe.ai/v1)",
+            "optional": true
+        },
+        {
+            "name": "headers",
+            "description": "Additional headers to pass to requests",
+            "optional": true
+        }
+    ],
+    "models": [
+        "jev-latest",
+        "jev-1.16.0",
+        "jev-preview",
+        "jev-1.14.0",
+        "jev-1.13.0"
+    ],
+    "modeldescriptions": [
+        { "name": "jev-latest", "description": "Latest stable Jev release (recommended)", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "jev-1.16.0", "description": "Jev 1.16 LTS release (pin for stability)", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "jev-preview", "description": "Latest release including previews", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "jev-1.14.0", "description": "Jev 1.14 release", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "jev-1.13.0", "description": "Jev 1.13 release", "features": ["decision", "boolean", "choice", "score"] }
+    ]
+}

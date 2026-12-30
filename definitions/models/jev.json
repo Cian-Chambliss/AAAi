@@ -1,0 +1,7 @@
+{
+    "name": "jev",
+    "description": "Jev base model (TypeSafe System One)",
+    "features": ["decision", "boolean", "choice", "score"],
+    "maxTokens": 64000,
+    "provider": "typesafe-ai"
+}

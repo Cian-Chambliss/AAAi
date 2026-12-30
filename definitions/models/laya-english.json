@@ -1,0 +1,7 @@
+{
+    "name": "laya-english",
+    "description": "Laya English checkpoint - concise English text",
+    "features": ["decision", "boolean", "choice", "score"],
+    "maxTokens": 512,
+    "provider": "laya"
+}

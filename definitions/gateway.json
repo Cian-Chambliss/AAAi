@@ -1,0 +1,34 @@
+{
+    "properties": [
+        {
+            "name": "apikey",
+            "label": "API Key",
+            "description": "AI Gateway API key (or use Vercel OIDC). Falls back to AI_GATEWAY_API_KEY env var.",
+            "optional": true
+        },
+        {
+            "name": "gatewayOnly",
+            "description": "Array of gateway providers to restrict to (e.g., ['boundless'])",
+            "optional": true
+        },
+        {
+            "name": "headers",
+            "description": "Additional headers to pass to requests",
+            "optional": true
+        }
+    ],
+    "models": [
+        "typesafe-ai/jev-latest",
+        "typesafe-ai/jev-1.16.0",
+        "convaiinnovations/laya",
+        "convaiinnovations/laya-free",
+        "liquid/d1"
+    ],
+    "modeldescriptions": [
+        { "name": "typesafe-ai/jev-latest", "description": "Jev latest via Vercel AI Gateway", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "typesafe-ai/jev-1.16.0", "description": "Jev 1.16 LTS via Vercel AI Gateway", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "convaiinnovations/laya", "description": "Laya via Vercel AI Gateway (Boundless)", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "convaiinnovations/laya-free", "description": "Laya free tier via Vercel AI Gateway (Boundless)", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "liquid/d1", "description": "Liquid d1 via Vercel AI Gateway", "features": ["decision", "boolean", "choice", "score"] }
+    ]
+}

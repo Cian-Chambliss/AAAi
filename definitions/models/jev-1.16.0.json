@@ -1,0 +1,7 @@
+{
+    "name": "jev-1.16.0",
+    "description": "Jev 1.16 LTS release (TypeSafe System One)",
+    "features": ["decision", "boolean", "choice", "score"],
+    "maxTokens": 64000,
+    "provider": "typesafe-ai"
+}
