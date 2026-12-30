@@ -16,6 +16,7 @@ module.exports = function () {
     const jev = require('./jev');
     const decisionPrompt = require('./decisionPrompt');
     const decision = require('./decision');
+    const decisionLocal = require('./decisionLocal');
         const listProviders = function () {
             // Currently support providers
             return [
@@ -36,7 +37,8 @@ module.exports = function () {
                 "laya",
                 "laya-ai",
                 "laya-self",
-                "gateway"
+                "gateway",
+                "local"
             ];
         };
     const ai = {
@@ -56,7 +58,8 @@ module.exports = function () {
         z: z,
         jev: jev,
         decisionPrompt: decisionPrompt,
-        decision: decision
+        decision: decision,
+        decisionLocal: decisionLocal
     };
     return ai;
 };

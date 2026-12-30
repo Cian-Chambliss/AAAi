@@ -89,6 +89,11 @@ module.exports = function (provider) {
         // AI Gateway decision provider (Vercel/Neon)
         "gateway": function () {
              return require("./definitions/gateway.json");
+        },
+        //-------------------------------------------------------------------------------------------
+        // Local LLM decision provider (Ollama, LM Studio, etc.)
+        "local": function () {
+             return require("./definitions/local.json");
         }
     };
     if( provider == "" )

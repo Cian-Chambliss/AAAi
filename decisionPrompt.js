@@ -221,7 +221,62 @@ module.exports = function (config, state, questions, callback, extra) {
                 callback(error.message, null);
             });
         },
-
+    
+        //-------------------------------------------------------------------------------------------
+        // Local LLM Decision Driver (Ollama, LM Studio, etc.)
+        //-------------------------------------------------------------------------------------------
+        "local": function (config, state, questions, callback) {
+            import('ai').then((aiModule) => {
+                const { experimental_decide } = aiModule;
+                import('./decisionLocal.js').then((localModule) => {
+                    const { createLocalDecisionClient } = localModule;
+                    
+                    // Determine which local provider to use
+                    let localClient;
+                    if (config.provider === 'local-ollama' || config.ollamaModel) {
+                        const { createOllamaDecisionClient } = localModule;
+                        localClient = createOllamaDecisionClient(
+                            config.ollamaModel || config.model,
+                            config.baseurl || 'http://127.0.0.1:11434',
+                            { temperature: config.temperature, maxTokens: config.maxTokens }
+                        );
+                    } else if (config.provider === 'local-lmstudio' || config.lmstudioModel) {
+                        const { createOpenAICompatibleDecisionClient } = localModule;
+                        localClient = createOpenAICompatibleDecisionClient(
+                            config.lmstudioModel || config.model,
+                            config.baseurl || 'http://127.0.0.1:1234/v1',
+                            config.apikey || 'not-needed',
+                            { temperature: config.temperature, maxTokens: config.maxTokens }
+                        );
+                    } else {
+                        // Generic: use model from config or default to Ollama
+                        const { createOllamaDecisionClient } = localModule;
+                        localClient = createOllamaDecisionClient(
+                            config.model || 'llama3.2',
+                            config.baseurl || 'http://127.0.0.1:11434',
+                            { temperature: config.temperature, maxTokens: config.maxTokens }
+                        );
+                    }
+                    
+                    args.model = localClient.decisionModel(config.model);
+                    
+                    if (modelCheck(args, config, callback)) {
+                        experimental_decide(args).then((result) => {
+                            const normalized = normalizeDecisionResult(result, 'local');
+                            callback(null, normalized, result);
+                            processResponse(result);
+                        }).catch((error) => {
+                            callback(error.message, null);
+                        });
+                    }
+                }).catch((error) => {
+                    callback(error.message, null);
+                });
+            }).catch((error) => {
+                callback(error.message, null);
+            });
+        },
+    
         //-------------------------------------------------------------------------------------------
         // AI Gateway Decision Driver (Vercel/Neon)
         //-------------------------------------------------------------------------------------------

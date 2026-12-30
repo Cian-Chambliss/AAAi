@@ -70,6 +70,19 @@ function createSystemOneClient(config = {}) {
     });
 }
 
+/** Create local Ollama decision client */
+function createOllamaDecisionClient(config = {}) {
+    const { createOllamaDecisionClient: createClient } = require('./decisionLocal');
+    // Support both config object and positional args
+    return createClient(config);
+}
+
+/** Create local LM Studio decision client */
+function createLMStudioDecisionClient(config = {}) {
+    const { createLMStudioDecisionClient: createClient } = require('./decisionLocal');
+    return createClient(config);
+}
+
 // ============================================
 // Model Aliases
 // ============================================
@@ -106,6 +119,18 @@ const DECISION_MODELS = {
     GATEWAY_LAYA: { provider: 'gateway', model: 'convaiinnovations/laya', clientFactory: null },
     GATEWAY_LAYA_FREE: { provider: 'gateway', model: 'convaiinnovations/laya-free', clientFactory: null },
     GATEWAY_LIQUID: { provider: 'gateway', model: 'liquid/d1', clientFactory: null },
+
+    // Local LLM (Ollama)
+    LOCAL_OLLAMA_QWEN: { provider: 'local', model: 'qwen3-coder:latest', clientFactory: createOllamaDecisionClient },
+    LOCAL_OLLAMA_LLAMA: { provider: 'local', model: 'llama3.2', clientFactory: createOllamaDecisionClient },
+    LOCAL_OLLAMA_MISTRAL: { provider: 'local', model: 'mistral', clientFactory: createOllamaDecisionClient },
+    LOCAL_OLLAMA_GEMMA: { provider: 'local', model: 'gemma2', clientFactory: createOllamaDecisionClient },
+
+    // Local LLM (LM Studio)
+    LOCAL_LMSTUDIO: { provider: 'local', model: 'local-model', clientFactory: createLMStudioDecisionClient },
+
+    // Generic Local
+    LOCAL_DEFAULT: { provider: 'local', model: 'llama3.2', clientFactory: createOllamaDecisionClient },
 };
 
 // ============================================

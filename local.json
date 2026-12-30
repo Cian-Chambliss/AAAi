@@ -1,0 +1,55 @@
+{
+    "properties": [
+        {
+            "name": "model",
+            "label": "Model Name",
+            "description": "Local model name (e.g., llama3.2, qwen3-coder, mistral)"
+        },
+        {
+            "name": "baseurl",
+            "description": "Base URL for local server (Ollama: http://127.0.0.1:11434, LM Studio: http://127.0.0.1:1234/v1)",
+            "optional": true
+        },
+        {
+            "name": "apikey",
+            "description": "API key if required (usually not needed for local)",
+            "optional": true
+        },
+        {
+            "name": "temperature",
+            "description": "Temperature for decision generation (default: 0.1)",
+            "optional": true
+        },
+        {
+            "name": "maxTokens",
+            "description": "Max tokens for response (default: 500)",
+            "optional": true
+        }
+    ],
+    "models": [
+        "llama3.2",
+        "llama3.1",
+        "qwen3-coder",
+        "qwen2.5-coder",
+        "mistral",
+        "mistral-nemo",
+        "gemma2",
+        "phi3",
+        "phi3.5",
+        "command-r",
+        "command-r-plus"
+    ],
+    "modeldescriptions": [
+        { "name": "llama3.2", "description": "Meta Llama 3.2 - fast, capable local model", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "llama3.1", "description": "Meta Llama 3.1 - strong reasoning", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "qwen3-coder", "description": "Qwen 3 Coder - excellent for structured output", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "qwen2.5-coder", "description": "Qwen 2.5 Coder - good structured reasoning", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "mistral", "description": "Mistral 7B - fast local inference", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "mistral-nemo", "description": "Mistral Nemo 12B - stronger reasoning", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "gemma2", "description": "Google Gemma 2 - efficient local model", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "phi3", "description": "Microsoft Phi-3 - small but capable", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "phi3.5", "description": "Microsoft Phi-3.5 - improved reasoning", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "command-r", "description": "Cohere Command R - good for RAG and decisions", "features": ["decision", "boolean", "choice", "score"] },
+        { "name": "command-r-plus", "description": "Cohere Command R+ - strongest local option", "features": ["decision", "boolean", "choice", "score"] }
+    ]
+}
