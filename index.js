@@ -1,5 +1,6 @@
 const { tool } = require("ai");
 const { z } = require("zod");
+const { createTypeSafeAi } = require('@ai-sdk/typesafe-ai');
 
 module.exports = function () {
     const getProviderDefinition = require("./getProviderDefinition"); 
@@ -59,7 +60,8 @@ module.exports = function () {
         jev: jev,
         decisionPrompt: decisionPrompt,
         decision: decision,
-        decisionLocal: decisionLocal
+        decisionLocal: decisionLocal,
+        createTypeSafeAi: createTypeSafeAi
     };
     return ai;
 };
